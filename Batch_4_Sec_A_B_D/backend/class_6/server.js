@@ -12,6 +12,8 @@ import { buffer } from "stream/consumers";
 import { USER } from "./src/models/user.js";
 import { Profile } from "./src/models/profile.js";
 import { Blog } from "./src/models/blog.js";
+import { Course } from "./src/models/course.js";
+import { Enrollment } from "./src/models/enrollment.js";
 connectDb();
 const app = express();
 
@@ -74,6 +76,46 @@ app.post("/new-user", async (req, res) => {
   }
 });
 
+// enrollment
+app.post("/enrollment", async (req, res) => {
+  try {
+    const { student, course } = req.body;
+    const newEnrollment = await Enrollment.insertOne({
+      student,
+      course,
+    });
+
+    if (!newEnrollment) {
+      return res.json({ message: "Student can't Enroll!" });
+    }
+
+    res.json({
+      message: "Student Enrolled",
+    });
+  } catch (error) {
+    res.json({ message: error.message });
+  }
+});
+
+// all Enrollment
+app.get("/all-enrollment/:studentId", async (req, res) => {
+  try {
+    const { studentId } = req.params;
+    const isExistStudent = await Enrollment.find({
+      student: studentId,
+    }).populate("course", "title");
+
+    if (!isExistStudent) {
+      return res.json({ message: "Courses Not Assigned Yet" });
+    }
+    res.json({
+      message: "All Courses",
+      data: isExistStudent,
+    });
+  } catch (error) {
+    res.json({ message: error.message });
+  }
+});
 app.get("/me", async (req, res) => {
   try {
     const userProfile = await Profile.findOne({
@@ -160,6 +202,32 @@ app.get("/", async (req, res) => {
     return res.status(500).json({
       message: error.message,
     });
+  }
+});
+
+app.post("/create-course", async (req, res) => {
+  try {
+    const { title, duration } = req.body;
+
+    // const isCourse = await Course.findOne({ title: title });
+    // if (isCourse) {
+    //   return res.json({
+    //     message: "Course already Exist",
+    //   });
+    // }
+
+    const newCourse = await Course.insertOne({
+      title,
+      duration,
+    });
+
+    res.json({
+      data: newCourse,
+      message: "Course Created",
+      success: true,
+    });
+  } catch (error) {
+    res.json({ message: error.message });
   }
 });
 
