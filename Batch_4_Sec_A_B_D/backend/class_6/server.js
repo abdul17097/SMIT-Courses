@@ -14,11 +14,55 @@ import { Profile } from "./src/models/profile.js";
 import { Blog } from "./src/models/blog.js";
 import { Course } from "./src/models/course.js";
 import { Enrollment } from "./src/models/enrollment.js";
+import Stripe from "stripe";
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
 connectDb();
 const app = express();
 
 cloudinaryConfig();
 app.use(express.json());
+
+app.post("/create-checkout-session", async (req, res) => {
+  try {
+    const { products } = req.body;
+    if (!products || !Array.isArray(products) || products.length === 0) {
+      return res.json({
+        message: "No Proudcts provided",
+      });
+    }
+
+    const lineItems = products.map((product) => ({
+      price_data: {
+        currency: product.currency,
+        product_data: {
+          name: product.name,
+          images: [
+            "https://images.pexels.com/photos/10825665/pexels-photo-10825665.jpeg",
+          ],
+        },
+        unit_amount: Math.round(product.price * 100),
+      },
+      quantity: product.quantity || 1,
+    }));
+
+    const session = await stripe.checkout.sessions.create({
+      allowed_payment_method_types: ["card"],
+
+      line_items: lineItems,
+
+      mode: "payment",
+
+      success_url: "http://localhost:3000/success",
+      cancel_url: "http://localhost:3000/cancel",
+    });
+
+    res.json({ url: session.url });
+  } catch (error) {
+    res.json({ message: error.message });
+  }
+});
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
