@@ -1,0 +1,24 @@
+meta {
+  name: Signup
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/auth/signup
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Test Buyer",
+    "email": "buyer@test.com",
+    "password": "123456",
+    "role": "buyer"
+  }
+}

@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { config } from "dotenv";
+import authRoutes from "./src/routes/auth.js"
 
 import cookieParser from "cookie-parser";
 config();
@@ -12,6 +13,10 @@ app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
 app.use(cookieParser()); // fills req.cookies
 
+
+
+
+app.use("/auth", authRoutes)
 app.listen(3000, () => {
   console.log("http://localhost:3000");
 });
