@@ -1,4 +1,16 @@
-body {
+/* body {
   background-color: red;
   color: white;
+} */
+
+.para {
+  font-size: 20px;
+  border: 1px solid;
+  padding: 10px;
+  color: red;
+}
+
+#para {
+  font-size: 24px;
+  color: green;
 }
