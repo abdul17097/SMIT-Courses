@@ -5,7 +5,7 @@ function App() {
   const price = 12;
   const isAdmin = false;
   const students = ["test1", "test2", "test3", "test4"];
-
+  const isDark = false;
   function displayName() {
     return name;
   }
@@ -16,7 +16,7 @@ function App() {
   };
   return (
     <>
-      <h1 style={styles}>Wecome To {name}</h1>
+      {/* <h1 style={styles}>Wecome To {name}</h1>
       {price + 2}
       <p className="para" id="para">
         Your name is {displayName()}
@@ -26,8 +26,29 @@ function App() {
         {students.map((stu) => (
           <li>{stu}</li>
         ))}
-      </ul>
+      </ul> */}
       {/* <Hero /> */}
+      {/* <div className="border-2 mr-10 border-red-900  pb-10  text-6xl font-medium font-serif ">
+        hello
+      </div> */}
+      {/* <div className="border flex  flex-col items-center justify-center gap-[10px] h-[500px] bg-[brown]"> */}
+      {/* <div className="border flex flex-wrap justify-around items-center gap-[10px] h-[500px] bg-[brown]"> */}
+      <div
+        className={`border ${isDark ? "bg-gray-800" : "bg-white"} grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  lg:grid-cols-4 xl:grid-cols-6 h-[500px] `}
+      >
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+        <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
+      </div>
     </>
   );
 }
