@@ -1,0 +1,26 @@
+meta {
+  name: Create Product - Valid
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/product/create
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Ceramic Mug",
+    "description": "Handmade 350ml ceramic mug",
+    "price": 15,
+    "category": "Kitchen",
+    "imageUrl": "https://example.com/mug.jpg",
+    "stock": 25
+  }
+}

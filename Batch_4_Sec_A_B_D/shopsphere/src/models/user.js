@@ -20,7 +20,11 @@ const userSchema = new mongoose.Schema(
         refreshToken: { type: String, select: false },  // hash of the current refresh token
     },
     { timestamps: true }
-)
+);
+
+
+
+
 
 
 export const User = mongoose.model("users", userSchema) 

@@ -1,0 +1,25 @@
+meta {
+  name: Create Product - Duplicate Name (expect 409)
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/product/create
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Ceramic Mug",
+    "description": "Same name as the valid product",
+    "price": 20,
+    "category": "Kitchen",
+    "stock": 10
+  }
+}

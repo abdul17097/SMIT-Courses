@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import { config } from "dotenv";
 import authRoutes from "./src/routes/auth.js"
+import productRoutes from "./src/routes/product.js"
+import userRoutes from "./src/routes/user.js"
 
 import cookieParser from "cookie-parser";
 config();
@@ -17,6 +19,8 @@ app.use(cookieParser()); // fills req.cookies
 
 
 app.use("/auth", authRoutes)
+app.use("/product", productRoutes)
+app.use("/user", userRoutes)
 app.listen(3000, () => {
   console.log("http://localhost:3000");
 });

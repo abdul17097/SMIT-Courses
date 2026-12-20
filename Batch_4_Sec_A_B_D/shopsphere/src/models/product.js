@@ -1,3 +1,5 @@
+import mongoose from "mongoose"
+
 export const CATEGORIES = ['Kitchen', 'Decor', 'Bedding', 'Lighting',
     'Storage'];
 
@@ -18,4 +20,4 @@ const productSchema = new mongoose.Schema(
     },
     { timestamps: true }
 );
-export default mongoose.model('products', productSchema);
+export const Product = mongoose.model('products', productSchema);

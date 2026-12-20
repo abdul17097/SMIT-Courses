@@ -1,0 +1,25 @@
+meta {
+  name: Create Product - Invalid Category (expect 500)
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/product/create
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Garden Hose",
+    "description": "Category not in the enum",
+    "price": 30,
+    "category": "Garden",
+    "stock": 5
+  }
+}
