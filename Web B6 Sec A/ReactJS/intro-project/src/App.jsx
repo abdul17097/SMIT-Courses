@@ -1,4 +1,6 @@
 import "./App.css";
+import { ProductCard } from "./components/ProductCard";
+import { Welcome } from "./components/Welcome";
 
 function App() {
   const name = "Kamran";
@@ -14,8 +16,22 @@ function App() {
     color: "white",
     backgroundColor: "black",
   };
+
   return (
     <>
+      <ProductCard
+        data={{
+          title: "Wireless Headphones",
+          description:
+            "High-quality wireless headphones with noise cancellation.",
+          price: "$55",
+          availableStock: 45,
+        }}
+      />
+      {/* <Welcome name="Waqas" message={"Hope You are doing well!"} />
+      <Welcome name="Ali  " message={"Hope You are doing well!"} />
+      <Welcome name="Anas" message={"Hope You are doing well!"} /> */}
+
       {/* <h1 style={styles}>Wecome To {name}</h1>
       {price + 2}
       <p className="para" id="para">
@@ -33,7 +49,7 @@ function App() {
       </div> */}
       {/* <div className="border flex  flex-col items-center justify-center gap-[10px] h-[500px] bg-[brown]"> */}
       {/* <div className="border flex flex-wrap justify-around items-center gap-[10px] h-[500px] bg-[brown]"> */}
-      <div
+      {/* <div
         className={`border ${isDark ? "bg-gray-800" : "bg-white"} grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  lg:grid-cols-4 xl:grid-cols-6 h-[500px] `}
       >
         <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
@@ -48,7 +64,7 @@ function App() {
         <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
         <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
         <div className="h-25 border bg-white md:bg-[green] lg:bg-[yellow] xl:bg-[pink] hover:scale-110"></div>
-      </div>
+      </div> */}
     </>
   );
 }
