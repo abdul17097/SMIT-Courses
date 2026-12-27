@@ -1,0 +1,29 @@
+meta {
+  name: New Order - Insufficient Stock (expect 409)
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/order/newOrder
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      { "productId": "REPLACE_WITH_PRODUCT_ID_FROM_SELLER_1", "quantity": 9999 }
+    ],
+    "shippingAddress": {
+      "fullName": "Test Buyer",
+      "phone": "03001234567",
+      "address": "House 12, Street 4, Block B",
+      "city": "Lahore"
+    }
+  }
+}

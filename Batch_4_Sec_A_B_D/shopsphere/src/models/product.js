@@ -1,7 +1,7 @@
 import mongoose from "mongoose"
 
 export const CATEGORIES = ['Kitchen', 'Decor', 'Bedding', 'Lighting',
-    'Storage'];
+    'Storage', "Face", "Washing", "Food"];
 
 
 const productSchema = new mongoose.Schema(

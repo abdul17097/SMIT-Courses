@@ -1,0 +1,26 @@
+meta {
+  name: New Order - Missing Shipping Address (expect 500, stock restored)
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3000/order/newOrder
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      { "productId": "REPLACE_WITH_PRODUCT_ID_FROM_SELLER_1", "quantity": 1 }
+    ],
+    "shippingAddress": {
+      "fullName": "Test Buyer"
+    }
+  }
+}

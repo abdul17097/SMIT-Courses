@@ -1,0 +1,30 @@
+meta {
+  name: New Order - Valid (two sellers, expect 201)
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/order/newOrder
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      { "productId": "REPLACE_WITH_PRODUCT_ID_FROM_SELLER_1", "quantity": 2 },
+      { "productId": "REPLACE_WITH_PRODUCT_ID_FROM_SELLER_2", "quantity": 1 }
+    ],
+    "shippingAddress": {
+      "fullName": "Test Buyer",
+      "phone": "03001234567",
+      "address": "House 12, Street 4, Block B",
+      "city": "Lahore"
+    }
+  }
+}

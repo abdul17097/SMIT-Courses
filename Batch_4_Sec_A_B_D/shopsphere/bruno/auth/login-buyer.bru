@@ -1,0 +1,22 @@
+meta {
+  name: Login Buyer
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "buyer@test.com",
+    "password": "123456"
+  }
+}
